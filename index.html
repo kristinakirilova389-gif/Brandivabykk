@@ -114,7 +114,7 @@ async function setAccount(user){
  document.getElementById('profileLabel').textContent=user?`Влязъл профил: ${user.email}`:'Влез в профила си, за да виждаш запазените си текстове.';
  if(user){accountMessage('Успешно влизане.');await loadDrafts()}else{accountMessage('Не си влязъл в профил.');document.getElementById('savedDrafts').innerHTML='<div class="muted">Влез, за да заредиш черновите си.</div>'}
 }
-async function signUp(){
+async function signUp(){ const {data,error}=await brandivaSupabase.auth.signUp({email,password,options:{emailRedirectTo:'https://kristinakirilova389-gif.github.io/Brandivabykk/'}});
  if(!brandivaSupabase){accountMessage('Първо свържи Supabase чрез файла supabase-config.js.');return}
  const email=document.getElementById('accountEmail').value.trim(),password=document.getElementById('accountPassword').value;
  if(!email||password.length<8){accountMessage('Въведи валиден имейл и парола с поне 8 символа.');return}
