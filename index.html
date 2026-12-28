@@ -409,6 +409,42 @@ $("listingForm").addEventListener("submit", async function(e) {
   $("listingStatus").textContent = "Обявата е публикувана успешно!";
   $("listingForm").reset();
 });
+ async function loadListings() {
+  const results = document.getElementById("listingResults");
+
+  const { data, error } = await client
+    .from("brandiva_listings")
+    .select("*")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    results.textContent = "Неуспешно зареждане на обявите.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    results.textContent = "Все още няма публикувани обяви.";
+    return;
+  }
+
+  results.innerHTML = data.map(item => `
+    <article style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:12px">
+      <h3>${escapeHtml(item.title)}</h3>
+      <p>${escapeHtml(item.category)}</p>
+      <p>${escapeHtml(item.description)}</p>
+      <strong>${item.price === null ? "Цена по договаряне" : Number(item.price).toFixed(2) + " €"}</strong>
+      ${item.image_url ? `<p><img src="${escapeHtml(item.image_url)}" alt="" style="max-width:100%;height:auto"></p>` : ""}
+    </article>
+  `).join("");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
 init();
 </script>
 </body>
