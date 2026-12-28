@@ -1,576 +1,546 @@
-<!DOCTYPE html>
-<html lang="bg">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BRANDIVA — AI Marketing Studio</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="./supabase-config.js"></script>
-<style>
-:root{--purple:#7055dc;--dark:#201b38;--bg:#f7f6fb;--border:#e9e5f1}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}
-header{background:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--purple)}
-button{border:0;border-radius:10px;padding:12px 17px;background:var(--purple);color:white;font-weight:bold;cursor:pointer}
-button:hover{opacity:.88}
-.secondary{background:#eeeaff;color:var(--purple)}
-.white{background:white;color:var(--dark);border:1px solid var(--border)}
-main{max-width:1100px;margin:25px auto;padding:0 16px}
-.hero{background:linear-gradient(125deg,#211b43,#765be2);color:white;padding:42px;border-radius:22px}
-.hero h1{font-size:clamp(34px,6vw,55px);margin:14px 0}
-.hero p{line-height:1.7;max-width:620px;color:#e8e3ff}
-.panel{background:white;padding:22px;border:1px solid var(--border);border-radius:17px;margin-top:20px}
-h2{font-size:21px}
-.muted{color:#777487;font-size:13px;line-height:1.6}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cat{background:white;color:var(--dark);border:1px solid var(--border);text-align:left;min-height:75px}
-.cat.active{border:2px solid var(--purple);background:#f1edff}
-label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #dedbe8;border-radius:9px;font:inherit;background:white}
-textarea{min-height:110px;resize:vertical}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-.status{font-size:13px;color:var(--purple);margin-top:12px;min-height:20px}
-#result{white-space:pre-wrap;min-height:210px;background:#faf9ff;border:1px dashed #c9c1ed;padding:16px;border-radius:10px;line-height:1.65}
-.saved{padding:12px;border:1px solid var(--border);border-radius:9px;margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.saved button{padding:8px 11px}
-footer{text-align:center;padding:35px;color:#888;font-size:12px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.hero{padding:25px}}
-</style>
-</head>
-<body>
-<header>
- <div class="logo">BRAND<span>IVA</span></div>
-<button class="secondary" onclick="document.getElementById('myProfile').scrollIntoView({behavior:'smooth'})">Моят профил</button>
-</header>
-<main>
-<section class="hero">
- <div>YOUR BUSINESS. YOUR BRAND. YOUR WORLD.</div>
- <h1>Твоята идея. Твоят бранд. Твоят успех.</h1>
- <p>Едно място за маркетинг, съдържание и развитие на бизнеса. Създавай публикации, реклами, идеи и организирай проектите си.</p>
- <button onclick="document.getElementById('studio').scrollIntoView()">Започни сега →</button>
-</section>
+<!DOCTYPE html>  <html lang="bg">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>BRANDIVA — AI Marketing Studio</title>  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>  
+<script src="./supabase-config.js"></script>  
+<style>  
+:root{--purple:#7055dc;--dark:#201b38;--bg:#f7f6fb;--border:#e9e5f1}  
+*{box-sizing:border-box}  
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,sans-serif}  
+header{background:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}  
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--purple)}  
+button{border:0;border-radius:10px;padding:12px 17px;background:var(--purple);color:white;font-weight:bold;cursor:pointer}  
+button:hover{opacity:.88}  
+.secondary{background:#eeeaff;color:var(--purple)}  
+.white{background:white;color:var(--dark);border:1px solid var(--border)}  
+main{max-width:1100px;margin:25px auto;padding:0 16px}  
+.hero{background:linear-gradient(125deg,#211b43,#765be2);color:white;padding:42px;border-radius:22px}  
+.hero h1{font-size:clamp(34px,6vw,55px);margin:14px 0}  
+.hero p{line-height:1.7;max-width:620px;color:#e8e3ff}  
+.panel{background:white;padding:22px;border:1px solid var(--border);border-radius:17px;margin-top:20px}  
+h2{font-size:21px}  
+.muted{color:#777487;font-size:13px;line-height:1.6}  
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}  
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}  
+.cat{background:white;color:var(--dark);border:1px solid var(--border);text-align:left;min-height:75px}  
+.cat.active{border:2px solid var(--purple);background:#f1edff}  
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}  
+input,textarea,select{width:100%;padding:13px;border:1px solid #dedbe8;border-radius:9px;font:inherit;background:white}  
+textarea{min-height:110px;resize:vertical}  
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}  
+.status{font-size:13px;color:var(--purple);margin-top:12px;min-height:20px}  
+#result{white-space:pre-wrap;min-height:210px;background:#faf9ff;border:1px dashed #c9c1ed;padding:16px;border-radius:10px;line-height:1.65}  
+.saved{padding:12px;border:1px solid var(--border);border-radius:9px;margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}  
+.saved button{padding:8px 11px}  
+footer{text-align:center;padding:35px;color:#888;font-size:12px}  
+@media(max-width:700px){.grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.hero{padding:25px}}  
+</style>  
+</head>  
+<body>  
+<header>  
+ <div class="logo">BRAND<span>IVA</span></div>  
+ <button class="secondary" onclick="document.getElementById('account').scrollIntoView()">Моят профил</button>  
+</header>  
+<main>  
+<section class="hero">  
+ <div>YOUR BUSINESS. YOUR BRAND. YOUR WORLD.</div>  
+ <h1>Твоята идея. Твоят бранд. Твоят успех.</h1>  
+ <p>Едно място за маркетинг, съдържание и развитие на бизнеса. Създавай публикации, реклами, идеи и организирай проектите си.</p>  
+ <button onclick="document.getElementById('studio').scrollIntoView()">Започни сега →</button>  
+</section>  <section class="panel">  
+ <h2>Избери бизнес сфера</h2>  
+ <div class="categories">  
+  <button class="cat active" data-cat="Всички бизнеси">✦ Всички бизнеси</button>  
+  <button class="cat" data-cat="Недвижими имоти">🏡 Недвижими имоти</button>  
+  <button class="cat" data-cat="Онлайн магазини">🛍️ Онлайн магазини</button>  
+  <button class="cat" data-cat="Красота и лайфстайл">✨ Красота и лайфстайл</button>  
+  <button class="cat" data-cat="Фрийлансъри">💼 Фрийлансъри</button>  
+  <button class="cat" data-cat="Храни и хотелиерство">☕ Храни и хотелиерство</button>  
+ </div>  
+ <p class="muted" id="selectedCategory">Избрана категория: Всички бизнеси</p>  
+</section>  <section class="panel" id="account">  
+ <h2>Моят профил</h2>  
+ <p class="muted">Регистрирай се или влез, за да запазваш проектите си.</p>  
+ <div class="grid">  
+  <div>  
+   <label>Имейл</label>  
+   <input id="email" type="email" placeholder="Твоят имейл">  
+   <label>Парола</label>  
+   <input id="password" type="password" placeholder="Минимум 8 символа">  
+   <div class="actions">  
+    <button onclick="signUp()">Регистрация</button>  
+    <button class="secondary" onclick="signIn()">Вход</button>  
+    <button class="white" onclick="signOut()">Изход</button>  
+   </div>  
+   <div class="status" id="accountStatus">Проверка на връзката...</div>  
+  </div>  
+  <div>  
+   <h2>Моят акаунт</h2>  
+   <p class="muted" id="profileLabel">Не си влязла в профила си.</p>  
+   <button class="secondary" onclick="loadDrafts()">Обнови проектите</button>  
+   <div id="savedDrafts"></div>  
+  </div>  
+ </div>  
+</section>  
+<section class="panel" id="publikuvai">  
+  <h2>📢 Публикувай обява</h2>  
+  <p class="muted">Представи своя продукт или услуга.</p>    <form id="listingForm">  
+    <label>Заглавие на обявата</label>  
+    <input id="listingTitle" required placeholder="Какво предлагаш?">  <label>Категория</label>  
+<select id="listingCategory" required>  
+  <option value="">Избери категория</option>  
+  <option>Дом и градина</option>  
+  <option>Храна</option>  
+  <option>Услуги</option>  
+  <option>Красота</option>  
+  <option>Мода</option>  
+  <option>Техника</option>  
+  <option>Автомобили</option>  
+  <option>Други</option>  
+</select>  
 
-<section class="panel">
- <h2>Избери бизнес сфера</h2>
- <div class="categories">
-  <button class="cat active" data-cat="Всички бизнеси">✦ Всички бизнеси</button>
-  <button class="cat" data-cat="Недвижими имоти">🏡 Недвижими имоти</button>
-  <button class="cat" data-cat="Онлайн магазини">🛍️ Онлайн магазини</button>
-  <button class="cat" data-cat="Красота и лайфстайл">✨ Красота и лайфстайл</button>
-  <button class="cat" data-cat="Фрийлансъри">💼 Фрийлансъри</button>
-  <button class="cat" data-cat="Храни и хотелиерство">☕ Храни и хотелиерство</button>
- </div>
- <p class="muted" id="selectedCategory">Избрана категория: Всички бизнеси</p>
-</section>
+<label>Цена (€)</label>  
+<input id="listingPrice" type="number" min="0" step="0.01" placeholder="Цена">  
 
-<section class="panel" id="account">
- <h2>Моят профил</h2>
- <p class="muted">Регистрирай се или влез, за да запазваш проектите си.</p>
- <div class="grid">
-  <div>
-   <label>Имейл</label>
-   <input id="email" type="email" placeholder="Твоят имейл">
-   <label>Парола</label>
-   <input id="password" type="password" placeholder="Минимум 8 символа">
-   <div class="actions">
-    <button onclick="signUp()">Регистрация</button>
-    <button class="secondary" onclick="signIn()">Вход</button>
-    <button class="white" onclick="signOut()">Изход</button>
-   </div>
-   <div class="status" id="accountStatus">Проверка на връзката...</div>
-  </div>
-  <div>
-   <h2>Моят акаунт</h2>
-   <p class="muted" id="profileLabel">Не си влязла в профила си.</p>
-   <button class="secondary" onclick="loadDrafts()">Обнови проектите</button>
-   <div id="savedDrafts"></div>
-  </div>
- </div>
-</section>
-<section class="panel" id="publikuvai">
-  <h2>📢 Публикувай обява</h2>
-  <p class="muted">Представи своя продукт или услуга.</p>
+<label>Описание</label>  
+<textarea id="listingDescription" required placeholder="Опиши обявата..."></textarea>  
 
-  <form id="listingForm">
-    <label>Заглавие на обявата</label>
-    <input id="listingTitle" required placeholder="Какво предлагаш?">
+<label>Линк към снимка (по желание)</label>  
+<input id="listingImage" type="url" placeholder="https://...">  
 
-    <label>Категория</label>
-    <select id="listingCategory" required>
-      <option value="">Избери категория</option>
-      <option>Дом и градина</option>
-      <option>Храна</option>
-      <option>Услуги</option>
-      <option>Красота</option>
-      <option>Мода</option>
-      <option>Техника</option>
-      <option>Автомобили</option>
-      <option>Други</option>
-    </select>
+<button type="submit">Публикувай обявата</button>
 
-    <label>Цена (€)</label>
-    <input id="listingPrice" type="number" min="0" step="0.01" placeholder="Цена">
-
-    <label>Описание</label>
-    <textarea id="listingDescription" required placeholder="Опиши обявата..."></textarea>
-
-    <label>Линк към снимка (по желание)</label>
-    <input id="listingImage" type="url" placeholder="https://...">
-
-    <button type="submit">Публикувай обявата</button>
-  </form>
-
-  <div id="listingStatus" class="status"></div>
-<section class="panel" id="myProfile">
-  <h2>👤 Моят профил</h2>
-  <p>Твоите публикувани обяви</p>
-  <div id="myListings">Зареждане...</div>
-</section>
- <section id="allListings">
-  <h2>Последни обяви</h2>
-  <div id="listingResults">
-    Зареждане на обявите...
-  </div>
- </section>
-</section>
-<section class="grid" id="studio">
- <div class="panel">
-  <h2>BRANDIVA Studio</h2>
-  <p class="muted">Подготви съдържание за своя бизнес.</p>
-  <label>Бизнес или продукт</label>
-  <input id="business" placeholder="Например: онлайн магазин за дрехи">
-  <label>Целева аудитория</label>
-  <input id="audience" placeholder="На кого искаш да продаваш?">
-  <label>Описание и предимства</label>
-  <textarea id="benefit" placeholder="Опиши продукта, услугата или офертата..."></textarea>
-  <label>Вид съдържание</label>
-  <select id="kind">
-   <option>Публикация за социални мрежи</option>
-   <option>Рекламна кампания</option>
-   <option>Обява за продукт или имот</option>
-   <option>Отговор до клиент</option>
-   <option>Сценарий за видео</option>
-   <option>Маркетинг план</option>
-   <option>Превод и адаптация</option>
-  </select>
-  <label>Стил на комуникация</label>
-  <select id="tone">
-   <option>Професионален</option>
-   <option>Приятелски</option>
-   <option>Елегантен</option>
-   <option>Смел и енергичен</option>
-   <option>Луксозен</option>
-  </select>
-  <label>Език</label>
-  <select id="language">
-   <option value="bg">Български</option>
-   <option value="en">English</option>
-  </select>
-  <div class="actions">
-   <button onclick="generateContent()">Създай съдържание ✨</button>
-   <button class="secondary" onclick="saveDraft()">Запази проекта</button>
-  </div>
-  <div class="status" id="studioStatus"></div>
- </div>
- <div class="panel">
-  <h2>Твоят резултат</h2>
-  <p class="muted">Готовото съдържание ще се появи тук.</p>
-  <div id="result" contenteditable="true">Тук ще се появи твоят маркетинг текст.</div>
-  <div class="actions">
-   <button class="secondary" onclick="copyResult()">Копирай текста</button>
-   <button class="white" onclick="clearResult()">Изчисти</button>
-  </div>
- </div>
-</section>
-
-<section class="panel">
- <h2>Едно пространство. Повече възможности.</h2>
- <div class="grid">
-  <div><h3>✦ Съдържание</h3><p class="muted">Идеи, публикации, реклами и текстове.</p></div>
-  <div><h3>✦ Организация</h3><p class="muted">Запазвай своите проекти и чернови.</p></div>
-  <div><h3>✦ Развитие</h3><p class="muted">Планирай комуникацията на своя бранд.</p></div>
-  <div><h3>✦ Международен потенциал</h3><p class="muted">Работи на български и английски език.</p></div>
- </div>
-</section>
-</main>
-<footer>BRANDIVA © 2026 · Your business. Your brand. Your world.</footer>
-
-<script>
-let client=null;
-let currentUser=null;
-let selectedCategory="Всички бизнеси";
-
-const $=id=>document.getElementById(id);
-function message(text){$("accountStatus").textContent=text}
-
-function init(){
- if(!window.supabase||!window.supabase.createClient){
-  message("Не се зарежда Supabase библиотеката.");
-  return;
- }
- const url=window.BRANDIVA_SUPABASE_URL;
- const key=window.BRANDIVA_SUPABASE_ANON_KEY;
- if(!url||!key){
-  message("Липсва конфигурация. Провери supabase-config.js.");
-  return;
- }
- try{
-  client=window.supabase.createClient(url,key);
-  client.auth.getSession().then(({data,error})=>{
-   if(error){message(error.message);return}
-   setAccount(data.session?data.session.user:null);
-  });
-  client.auth.onAuthStateChange((_event,session)=>{
-   setAccount(session?session.user:null);
-  });
- }catch(error){message("Грешка: "+error.message)}
-}
-
-async function setAccount(user){
- currentUser=user;
- $("profileLabel").textContent=user?"Влязъл профил: "+user.email:"Не си влязла в профила си.";
- if(user){
-  message("Успешно влизане.");
-  await loadDrafts();
- }else{
-  $("savedDrafts").textContent="Влез, за да виждаш проектите.";
- }
-}
-
-async function signUp() {
-  if (!brandivaSupabase) {
-    accountMessage("Първо свържи Supabase чрез файла supabase-config.js.");
-    return;
-  }
-
-  const email = document.getElementById("accountEmail").value.trim();
-  const password = document.getElementById("accountPassword").value;
-
-  if (!email || password.length < 8) {
-    accountMessage("Въведи валиден имейл и парола с поне 8 символа.");
-    return;
-  }
-
-  const { data, error } = await brandivaSupabase.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: "https://kristinakirilova389-gif.github.io/Brandivabykk/"
-    }
-  });
-
-  accountMessage(error
-    ? error.message
-    : "Провери имейла си за потвърждение.");
-} 
- 
-async function signIn(){
- if(!client){message("Supabase не е свързан.");return}
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email||!password){message("Попълни имейл и парола.");return}
- const {error}=await client.auth.signInWithPassword({email,password});
- if(error)message(error.message);
- else message("Влизането е успешно.");
-}
-
-async function signOut(){
- if(!client){message("Supabase не е свързан.");return}
- const {error}=await client.auth.signOut();
- message(error?error.message:"Излезе от профила си.");
-}
-
-async function saveDraft(){
- if(!client||!currentUser){$("studioStatus").textContent="Първо влез в профила си.";return}
- const content=$("result").innerText.trim();
- if(!content){$("studioStatus").textContent="Няма текст за запазване.";return}
- const title=$("business").value.trim()||"Моят проект";
- const {error}=await client.from("brandiva_drafts").insert({
-  user_id:currentUser.id,title,content
- });
- if(error){$("studioStatus").textContent="Грешка: "+error.message;return}
- $("studioStatus").textContent="Проектът е запазен!";
- await loadDrafts();
-}
-
-async function loadDrafts(){
- if(!client||!currentUser)return;
- const box=$("savedDrafts");
- box.textContent="Зареждане...";
- const {data,error}=await client.from("brandiva_drafts")
-  .select("id,title,content,created_at")
-  .order("created_at",{ascending:false}).limit(30);
- if(error){box.textContent="Грешка: "+error.message;return}
- box.innerHTML="";
- if(!data||data.length===0){box.textContent="Все още нямаш запазени проекти.";return}
- data.forEach(item=>{
-  const row=document.createElement("div");
-  row.className="saved";
-  const name=document.createElement("span");
-  name.textContent=item.title;
-  const open=document.createElement("button");
-  open.className="secondary";
-  open.textContent="Отвори";
-  open.onclick=()=>{
-   $("result").textContent=item.content;
-   $("studio").scrollIntoView({behavior:"smooth"});
-  };
-  const del=document.createElement("button");
-  del.className="white";
-  del.textContent="Изтрий";
-  del.onclick=()=>deleteDraft(item.id);
-  row.append(name,open,del);
-  box.append(row);
- });
-}
-
-async function deleteDraft(id){
- if(!client||!currentUser)return;
- const {error}=await client.from("brandiva_drafts").delete().eq("id",id);
- if(error){$("studioStatus").textContent=error.message;return}
- await loadDrafts();
-}
-
-document.querySelectorAll(".cat").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
-  button.classList.add("active");
-  selectedCategory=button.dataset.cat;
-  $("selectedCategory").textContent="Избрана категория: "+selectedCategory;
- });
-});
-
-function generateContent(){
- const business=$("business").value.trim();
- const audience=$("audience").value.trim()||"нашите клиенти";
- const benefit=$("benefit").value.trim();
- const kind=$("kind").value;
- const tone=$("tone").value;
- const language=$("language").value;
- if(!business||!benefit){
-  $("studioStatus").textContent="Попълни бизнеса и описанието.";
-  return;
- }
- let result;
- if(language==="en"){
-  result="BRANDIVA CONTENT DRAFT\n\nBusiness: "+business+
-  "\nCategory: "+selectedCategory+
-  "\nAudience: "+audience+
-  "\nFormat: "+kind+
-  "\nTone: "+tone+
-  "\n\n"+benefit+
-  "\n\nDiscover what makes "+business+" special. Contact us today to learn more!";
- }else{
-  result="BRANDIVA — "+business.toUpperCase()+
-  "\n\nКатегория: "+selectedCategory+
-  "\nАудитория: "+audience+
-  "\nФормат: "+kind+
-  "\nСтил: "+tone+
-  "\n\n"+benefit+
-  "\n\nОткрийте какво прави "+business+" специален избор. Свържете се с нас още днес и научете повече!";
- }
- $("result").textContent=result;
- $("studioStatus").textContent="Създадена е примерна чернова. Истинското AI генериране изисква отделна AI услуга.";
-}
-
-async function copyResult(){
- const text=$("result").innerText;
- if(!text)return;
- try{
-  await navigator.clipboard.writeText(text);
-  $("studioStatus").textContent="Текстът е копиран.";
- }catch(e){
-  $("studioStatus").textContent="Маркирай текста и го копирай.";
- }
-}
-
-function clearResult(){
- $("result").textContent="";
- $("studioStatus").textContent="";
-}
-$("listingForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  if (!client || !currentUser) {
-    $("listingStatus").textContent = "Първо влез в профила си.";
-    return;
-  }
-
-  const title = $("listingTitle").value.trim();
-  const description = $("listingDescription").value.trim();
-  const category = $("listingCategory").value;
-  const priceValue = $("listingPrice").value;
-  const imageUrl = $("listingImage").value.trim();
-
-  if (!title || !description || !category) {
-    $("listingStatus").textContent = "Попълни задължителните полета.";
-    return;
-  }
-
-  const { error } = await client
-    .from("brandiva_listings")
-    .insert({
-      user_id: currentUser.id,
-      title: title,
-      description: description,
-      category: category,
-      price: priceValue === "" ? null : Number(priceValue),
-      image_url: imageUrl || null
-    });
-
-  if (error) {
-    $("listingStatus").textContent = "Грешка: " + error.message;
-    return;
-  }
-
-  $("listingStatus").textContent = "Обявата е публикувана успешно!";
-  $("listingForm").reset();
-});
- }
- async function loadListings() {
-  const results = document.getElementById("listingResults");
-
-  const { data, error } = await client
-    .from("brandiva_listings")
-    .select("*")
-    .eq("status", "published")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    results.textContent = "Неуспешно зареждане на обявите.";
-    return;
-  }
+  </form>    <div id="listingStatus" class="status"></div>  
+<section class="panel" id="myProfile">  
+  <h2>👤 Моят профил</h2>  
+  <p>Твоите публикувани обяви</p>  
+  <div id="myListings">Зареждане...</div>  
+</section>  
+ <section id="allListings">  
+  <h2>Последни обяви</h2>  
+  <div id="listingResults">  
+    Зареждане на обявите...  
+  </div>  
+ </section>  
+</section>  
+<section class="grid" id="studio">  
+ <div class="panel">  
+  <h2>BRANDIVA Studio</h2>  
+  <p class="muted">Подготви съдържание за своя бизнес.</p>  
+  <label>Бизнес или продукт</label>  
+  <input id="business" placeholder="Например: онлайн магазин за дрехи">  
+  <label>Целева аудитория</label>  
+  <input id="audience" placeholder="На кого искаш да продаваш?">  
+  <label>Описание и предимства</label>  
+  <textarea id="benefit" placeholder="Опиши продукта, услугата или офертата..."></textarea>  
+  <label>Вид съдържание</label>  
+  <select id="kind">  
+   <option>Публикация за социални мрежи</option>  
+   <option>Рекламна кампания</option>  
+   <option>Обява за продукт или имот</option>  
+   <option>Отговор до клиент</option>  
+   <option>Сценарий за видео</option>  
+   <option>Маркетинг план</option>  
+   <option>Превод и адаптация</option>  
+  </select>  
+  <label>Стил на комуникация</label>  
+  <select id="tone">  
+   <option>Професионален</option>  
+   <option>Приятелски</option>  
+   <option>Елегантен</option>  
+   <option>Смел и енергичен</option>  
+   <option>Луксозен</option>  
+  </select>  
+  <label>Език</label>  
+  <select id="language">  
+   <option value="bg">Български</option>  
+   <option value="en">English</option>  
+  </select>  
+  <div class="actions">  
+   <button onclick="generateContent()">Създай съдържание ✨</button>  
+   <button class="secondary" onclick="saveDraft()">Запази проекта</button>  
+  </div>  
+  <div class="status" id="studioStatus"></div>  
+ </div>  
+ <div class="panel">  
+  <h2>Твоят резултат</h2>  
+  <p class="muted">Готовото съдържание ще се появи тук.</p>  
+  <div id="result" contenteditable="true">Тук ще се появи твоят маркетинг текст.</div>  
+  <div class="actions">  
+   <button class="secondary" onclick="copyResult()">Копирай текста</button>  
+   <button class="white" onclick="clearResult()">Изчисти</button>  
+  </div>  
+ </div>  
+</section>  <section class="panel">  
+ <h2>Едно пространство. Повече възможности.</h2>  
+ <div class="grid">  
+  <div><h3>✦ Съдържание</h3><p class="muted">Идеи, публикации, реклами и текстове.</p></div>  
+  <div><h3>✦ Организация</h3><p class="muted">Запазвай своите проекти и чернови.</p></div>  
+  <div><h3>✦ Развитие</h3><p class="muted">Планирай комуникацията на своя бранд.</p></div>  
+  <div><h3>✦ Международен потенциал</h3><p class="muted">Работи на български и английски език.</p></div>  
+ </div>  
+</section>  
+</main>  
+<footer>BRANDIVA © 2026 · Your business. Your brand. Your world.</footer>  <script>  
+let client=null;  
+let currentUser=null;  
+let selectedCategory="Всички бизнеси";  
   
-async function loadMyListings() {
-  const box = document.getElementById("myListings");
-
-  if (!client || !currentUser) {
-    box.textContent = "Влез в профила си, за да видиш обявите си.";
-    return;
-  }
-
-  const { data, error } = await client
-    .from("brandiva_listings")
-    .select("*")
-    .eq("user_id", currentUser.id)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    box.textContent = "Грешка при зареждане на твоите обяви.";
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    box.textContent = "Все още нямаш публикувани обяви.";
-    return;
-  }
-
-  box.innerHTML = data.map(item => `
-    <article style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:12px">
-      <h3>${escapeHtml(item.title)}</h3>
-      <p>${escapeHtml(item.category)}</p>
-      <strong>${item.price == null ? "Цена по договаряне" : Number(item.price).toFixed(2) + " €"}</strong>
-      <p>${escapeHtml(item.description)}</p>
-    </article>
-  `).join("");
-  if (!data || data.length === 0) {
-    results.textContent = "Все още няма публикувани обяви.";
-    return;
-  }
-
-  results.innerHTML = data.map(item => `
-  <article
-    onclick="openListing(${Number(item.id)})"
-    style="border:1px solid #ddd;padding:20px;margin:12px 0;border-radius:16px;cursor:pointer"
-  >
-    ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" style="width:100%;max-height:250px;object-fit:cover;border-radius:12px">` : ""}
-    <h3>${escapeHtml(item.title)}</h3>
-    <p>${escapeHtml(item.category)}</p>
-    <p>${escapeHtml(item.description)}</p>
-    <strong>${item.price === null ? "Цена по договаряне" : Number(item.price).toFixed(2) + " €"}</strong>
-    <p>Виж подробности →</p>
-  </article>
-`).join("");
-}
+const $=id=>document.getElementById(id);  
+function message(text){$("accountStatus").textContent=text}  
   
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
-  })[char]);
-} 
- async function openListing(id) {
-  const { data, error } = await client
-    .from("brandiva_listings")
-    .select("*")
-    .eq("id", id)
-    .single();
-
-  if (error || !data) {
-    alert("Обявата не може да бъде заредена.");
-    return;
-  }
-
-  const overlay = document.createElement("div");
-  overlay.style.cssText = `
-    position:fixed;inset:0;background:#0009;
-    z-index:99999;overflow:auto;padding:20px;
-  `;
-
-  const box = document.createElement("div");
-  box.style.cssText = `
-    max-width:650px;margin:30px auto;background:white;
-    padding:25px;border-radius:20px;color:#201b38;
-  `;
-
-  const title = document.createElement("h2");
-  title.textContent = data.title;
-
-  const category = document.createElement("p");
-  category.textContent = "Категория: " + data.category;
-
-  const description = document.createElement("p");
-  description.textContent = data.description;
-
-  const price = document.createElement("h2");
-  price.textContent = data.price == null
-    ? "Цена по договаряне"
-    : Number(data.price).toFixed(2) + " €";
-
-  box.append(title, category);
-
-  if (data.image_url) {
-    try {
-      const url = new URL(data.image_url);
-      if (url.protocol === "https:") {
-        const img = document.createElement("img");
-        img.src = url.href;
-        img.style.cssText = "width:100%;border-radius:12px";
-        box.append(img);
-      }
-    } catch (e) {}
-  }
-
-  box.append(description, price);
-
-  const close = document.createElement("button");
-  close.textContent = "Затвори";
-  close.onclick = () => overlay.remove();
-
-  box.append(close);
-  overlay.append(box);
-  overlay.onclick = e => {
-    if (e.target === overlay) overlay.remove();
-  };
-
-  document.body.append(overlay);
-}
-init();
-loadListings();
-setTimeout(loadMyListings, 1500);
-</script>
-</body>
-</html>
- 
+function init(){  
+ if(!window.supabase||!window.supabase.createClient){  
+  message("Не се зарежда Supabase библиотеката.");  
+  return;  
+ }  
+ const url=window.BRANDIVA_SUPABASE_URL;  
+ const key=window.BRANDIVA_SUPABASE_ANON_KEY;  
+ if(!url||!key){  
+  message("Липсва конфигурация. Провери supabase-config.js.");  
+  return;  
+ }  
+ try{  
+  client=window.supabase.createClient(url,key);  
+  client.auth.getSession().then(({data,error})=>{  
+   if(error){message(error.message);return}  
+   setAccount(data.session?data.session.user:null);  
+  });  
+  client.auth.onAuthStateChange((_event,session)=>{  
+   setAccount(session?session.user:null);  
+  });  
+ }catch(error){message("Грешка: "+error.message)}  
+}  
+  
+async function setAccount(user){  
+ currentUser=user;  
+ $("profileLabel").textContent=user?"Влязъл профил: "+user.email:"Не си влязла в профила си.";  
+ if(user){  
+  message("Успешно влизане.");  
+  await loadDrafts();  
+ }else{  
+  $("savedDrafts").textContent="Влез, за да виждаш проектите.";  
+ }  
+}  
+  
+async function signUp(){  
+ if(!client){message("Supabase не е свързан.");return}  
+ const email=$("email").value.trim();  
+ const password=$("password").value;  
+ if(!email||password.length<8){message("Въведи имейл и парола с поне 8 символа.");return}  
+ const {data,error}=await client.auth.signUp({  
+  email,password,  
+  options:{emailRedirectTo:"https://kristinakirilova389-gif.github.io/Brandivabykk/"}  
+ });  
+ if(error){message(error.message);return}  
+ message(data.session?"Регистрацията е успешна.":"Провери имейла си за потвърждение.");  
+}  
+  
+async function signIn(){  
+ if(!client){message("Supabase не е свързан.");return}  
+ const email=$("email").value.trim();  
+ const password=$("password").value;  
+ if(!email||!password){message("Попълни имейл и парола.");return}  
+ const {error}=await client.auth.signInWithPassword({email,password});  
+ if(error)message(error.message);  
+ else message("Влизането е успешно.");  
+}  
+  
+async function signOut(){  
+ if(!client){message("Supabase не е свързан.");return}  
+ const {error}=await client.auth.signOut();  
+ message(error?error.message:"Излезе от профила си.");  
+}  
+  
+async function saveDraft(){  
+ if(!client||!currentUser){$("studioStatus").textContent="Първо влез в профила си.";return}  
+ const content=$("result").innerText.trim();  
+ if(!content){$("studioStatus").textContent="Няма текст за запазване.";return}  
+ const title=$("business").value.trim()||"Моят проект";  
+ const {error}=await client.from("brandiva_drafts").insert({  
+  user_id:currentUser.id,title,content  
+ });  
+ if(error){$("studioStatus").textContent="Грешка: "+error.message;return}  
+ $("studioStatus").textContent="Проектът е запазен!";  
+ await loadDrafts();  
+}  
+  
+async function loadDrafts(){  
+ if(!client||!currentUser)return;  
+ const box=$("savedDrafts");  
+ box.textContent="Зареждане...";  
+ const {data,error}=await client.from("brandiva_drafts")  
+  .select("id,title,content,created_at")  
+  .order("created_at",{ascending:false}).limit(30);  
+ if(error){box.textContent="Грешка: "+error.message;return}  
+ box.innerHTML="";  
+ if(!data||data.length===0){box.textContent="Все още нямаш запазени проекти.";return}  
+ data.forEach(item=>{  
+  const row=document.createElement("div");  
+  row.className="saved";  
+  const name=document.createElement("span");  
+  name.textContent=item.title;  
+  const open=document.createElement("button");  
+  open.className="secondary";  
+  open.textContent="Отвори";  
+  open.onclick=()=>{  
+   $("result").textContent=item.content;  
+   $("studio").scrollIntoView({behavior:"smooth"});  
+  };  
+  const del=document.createElement("button");  
+  del.className="white";  
+  del.textContent="Изтрий";  
+  del.onclick=()=>deleteDraft(item.id);  
+  row.append(name,open,del);  
+  box.append(row);  
+ });  
+}  
+  
+async function deleteDraft(id){  
+ if(!client||!currentUser)return;  
+ const {error}=await client.from("brandiva_drafts").delete().eq("id",id);  
+ if(error){$("studioStatus").textContent=error.message;return}  
+ await loadDrafts();  
+}  
+  
+document.querySelectorAll(".cat").forEach(button=>{  
+ button.addEventListener("click",()=>{  
+  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));  
+  button.classList.add("active");  
+  selectedCategory=button.dataset.cat;  
+  $("selectedCategory").textContent="Избрана категория: "+selectedCategory;  
+ });  
+});  
+  
+function generateContent(){  
+ const business=$("business").value.trim();  
+ const audience=$("audience").value.trim()||"нашите клиенти";  
+ const benefit=$("benefit").value.trim();  
+ const kind=$("kind").value;  
+ const tone=$("tone").value;  
+ const language=$("language").value;  
+ if(!business||!benefit){  
+  $("studioStatus").textContent="Попълни бизнеса и описанието.";  
+  return;  
+ }  
+ let result;  
+ if(language==="en"){  
+  result="BRANDIVA CONTENT DRAFT\n\nBusiness: "+business+  
+  "\nCategory: "+selectedCategory+  
+  "\nAudience: "+audience+  
+  "\nFormat: "+kind+  
+  "\nTone: "+tone+  
+  "\n\n"+benefit+  
+  "\n\nDiscover what makes "+business+" special. Contact us today to learn more!";  
+ }else{  
+  result="BRANDIVA — "+business.toUpperCase()+  
+  "\n\nКатегория: "+selectedCategory+  
+  "\nАудитория: "+audience+  
+  "\nФормат: "+kind+  
+  "\nСтил: "+tone+  
+  "\n\n"+benefit+  
+  "\n\nОткрийте какво прави "+business+" специален избор. Свържете се с нас още днес и научете повече!";  
+ }  
+ $("result").textContent=result;  
+ $("studioStatus").textContent="Създадена е примерна чернова. Истинското AI генериране изисква отделна AI услуга.";  
+}  
+  
+async function copyResult(){  
+ const text=$("result").innerText;  
+ if(!text)return;  
+ try{  
+  await navigator.clipboard.writeText(text);  
+  $("studioStatus").textContent="Текстът е копиран.";  
+ }catch(e){  
+  $("studioStatus").textContent="Маркирай текста и го копирай.";  
+ }  
+}  
+  
+function clearResult(){  
+ $("result").textContent="";  
+ $("studioStatus").textContent="";  
+}  
+$("listingForm").addEventListener("submit", async function(e) {  
+  e.preventDefault();  
+  
+  if (!client || !currentUser) {  
+    $("listingStatus").textContent = "Първо влез в профила си.";  
+    return;  
+  }  
+  
+  const title = $("listingTitle").value.trim();  
+  const description = $("listingDescription").value.trim();  
+  const category = $("listingCategory").value;  
+  const priceValue = $("listingPrice").value;  
+  const imageUrl = $("listingImage").value.trim();  
+  
+  if (!title || !description || !category) {  
+    $("listingStatus").textContent = "Попълни задължителните полета.";  
+    return;  
+  }  
+  
+  const { error } = await client  
+    .from("brandiva_listings")  
+    .insert({  
+      user_id: currentUser.id,  
+      title: title,  
+      description: description,  
+      category: category,  
+      price: priceValue === "" ? null : Number(priceValue),  
+      image_url: imageUrl || null  
+    });  
+  
+  if (error) {  
+    $("listingStatus").textContent = "Грешка: " + error.message;  
+    return;  
+  }  
+  
+  $("listingStatus").textContent = "Обявата е публикувана успешно!";  
+  $("listingForm").reset();  
+});  
+ async function loadListings() {  
+  const results = document.getElementById("listingResults");  
+  
+  const { data, error } = await client  
+    .from("brandiva_listings")  
+    .select("*")  
+    .eq("status", "published")  
+    .order("created_at", { ascending: false });  
+  
+  if (error) {  
+    results.textContent = "Неуспешно зареждане на обявите.";  
+    return;  
+  }  
+    
+async function loadMyListings() {  
+  const box = document.getElementById("myListings");  
+  
+  if (!client || !currentUser) {  
+    box.textContent = "Влез в профила си, за да видиш обявите си.";  
+    return;  
+  }  
+  
+  const { data, error } = await client  
+    .from("brandiva_listings")  
+    .select("*")  
+    .eq("user_id", currentUser.id)  
+    .order("created_at", { ascending: false });  
+  
+  if (error) {  
+    box.textContent = "Грешка при зареждане на твоите обяви.";  
+    return;  
+  }  
+  
+  if (!data || data.length === 0) {  
+    box.textContent = "Все още нямаш публикувани обяви.";  
+    return;  
+  }  
+  
+  box.innerHTML = data.map(item => `  
+    <article style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:12px">  
+      <h3>${escapeHtml(item.title)}</h3>  
+      <p>${escapeHtml(item.category)}</p>  
+      <strong>${item.price == null ? "Цена по договаряне" : Number(item.price).toFixed(2) + " €"}</strong>  
+      <p>${escapeHtml(item.description)}</p>  
+    </article>  
+  `).join("");  
+}  
+  if (!data || data.length === 0) {  
+    results.textContent = "Все още няма публикувани обяви.";  
+    return;  
+  }  
+  
+  results.innerHTML = data.map(item => `  
+  <article  
+    onclick="openListing(${Number(item.id)})"  
+    style="border:1px solid #ddd;padding:20px;margin:12px 0;border-radius:16px;cursor:pointer"  
+  >  
+    ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" style="width:100%;max-height:250px;object-fit:cover;border-radius:12px">` : ""}  
+    <h3>${escapeHtml(item.title)}</h3>  
+    <p>${escapeHtml(item.category)}</p>  
+    <p>${escapeHtml(item.description)}</p>  
+    <strong>${item.price === null ? "Цена по договаряне" : Number(item.price).toFixed(2) + " €"}</strong>  
+    <p>Виж подробности →</p>  
+  </article>  
+`).join("");  
+}  
+  
+function escapeHtml(value) {  
+  return String(value ?? "").replace(/[&<>"']/g, char => ({  
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",  
+    '"': "&quot;", "'": "&#39;"  
+  })[char]);  
+}   
+ async function openListing(id) {  
+  const { data, error } = await client  
+    .from("brandiva_listings")  
+    .select("*")  
+    .eq("id", id)  
+    .single();  
+  
+  if (error || !data) {  
+    alert("Обявата не може да бъде заредена.");  
+    return;  
+  }  
+  
+  const overlay = document.createElement("div");  
+  overlay.style.cssText = `  
+    position:fixed;inset:0;background:#0009;  
+    z-index:99999;overflow:auto;padding:20px;  
+  `;  
+  
+  const box = document.createElement("div");  
+  box.style.cssText = `  
+    max-width:650px;margin:30px auto;background:white;  
+    padding:25px;border-radius:20px;color:#201b38;  
+  `;  
+  
+  const title = document.createElement("h2");  
+  title.textContent = data.title;  
+  
+  const category = document.createElement("p");  
+  category.textContent = "Категория: " + data.category;  
+  
+  const description = document.createElement("p");  
+  description.textContent = data.description;  
+  
+  const price = document.createElement("h2");  
+  price.textContent = data.price == null  
+    ? "Цена по договаряне"  
+    : Number(data.price).toFixed(2) + " €";  
+  
+  box.append(title, category);  
+  
+  if (data.image_url) {  
+    try {  
+      const url = new URL(data.image_url);  
+      if (url.protocol === "https:") {  
+        const img = document.createElement("img");  
+        img.src = url.href;  
+        img.style.cssText = "width:100%;border-radius:12px";  
+        box.append(img);  
+      }  
+    } catch (e) {}  
+  }  
+  
+  box.append(description, price);  
+  
+  const close = document.createElement("button");  
+  close.textContent = "Затвори";  
+  close.onclick = () => overlay.remove();  
+  
+  box.append(close);  
+  overlay.append(box);  
+  overlay.onclick = e => {  
+    if (e.target === overlay) overlay.remove();  
+  };  
+  
+  document.body.append(overlay);  
+}  
+init();  
+loadListings();  
+loadMyListings();  
+</script>  </body>  
+</html>  
