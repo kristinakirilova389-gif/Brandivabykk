@@ -427,7 +427,40 @@ $("listingForm").addEventListener("submit", async function(e) {
     results.textContent = "Неуспешно зареждане на обявите.";
     return;
   }
+  
+async function loadMyListings() {
+  const box = document.getElementById("myListings");
 
+  if (!client || !currentUser) {
+    box.textContent = "Влез в профила си, за да видиш обявите си.";
+    return;
+  }
+
+  const { data, error } = await client
+    .from("brandiva_listings")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    box.textContent = "Грешка при зареждане на твоите обяви.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.textContent = "Все още нямаш публикувани обяви.";
+    return;
+  }
+
+  box.innerHTML = data.map(item => `
+    <article style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:12px">
+      <h3>${escapeHtml(item.title)}</h3>
+      <p>${escapeHtml(item.category)}</p>
+      <strong>${item.price == null ? "Цена по договаряне" : Number(item.price).toFixed(2) + " €"}</strong>
+      <p>${escapeHtml(item.description)}</p>
+    </article>
+  `).join("");
+}
   if (!data || data.length === 0) {
     results.textContent = "Все още няма публикувани обяви.";
     return;
@@ -520,7 +553,9 @@ function escapeHtml(value) {
 
   document.body.append(overlay);
 }
-init(); loadListings();
+init();
+loadListings();
+loadMyListings();
 </script>
 </body>
 </html>
