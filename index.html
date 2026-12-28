@@ -414,6 +414,7 @@ $("listingForm").addEventListener("submit", async function(e) {
   $("listingStatus").textContent = "Обявата е публикувана успешно!";
   $("listingForm").reset();
 });
+ }
  async function loadListings() {
   const results = document.getElementById("listingResults");
 
@@ -460,7 +461,6 @@ async function loadMyListings() {
       <p>${escapeHtml(item.description)}</p>
     </article>
   `).join("");
-}
   if (!data || data.length === 0) {
     results.textContent = "Все още няма публикувани обяви.";
     return;
