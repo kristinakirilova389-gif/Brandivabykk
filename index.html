@@ -365,7 +365,44 @@ function clearResult(){
  $("result").textContent="";
  $("studioStatus").textContent="";
 }
+$("listingForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
+  if (!client || !currentUser) {
+    $("listingStatus").textContent = "Първо влез в профила си.";
+    return;
+  }
+
+  const title = $("listingTitle").value.trim();
+  const description = $("listingDescription").value.trim();
+  const category = $("listingCategory").value;
+  const priceValue = $("listingPrice").value;
+  const imageUrl = $("listingImage").value.trim();
+
+  if (!title || !description || !category) {
+    $("listingStatus").textContent = "Попълни задължителните полета.";
+    return;
+  }
+
+  const { error } = await client
+    .from("brandiva_listings")
+    .insert({
+      user_id: currentUser.id,
+      title: title,
+      description: description,
+      category: category,
+      price: priceValue === "" ? null : Number(priceValue),
+      image_url: imageUrl || null
+    });
+
+  if (error) {
+    $("listingStatus").textContent = "Грешка: " + error.message;
+    return;
+  }
+
+  $("listingStatus").textContent = "Обявата е публикувана успешно!";
+  $("listingForm").reset();
+});
 init();
 </script>
 </body>
