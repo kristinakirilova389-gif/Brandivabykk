@@ -1,1 +1,174 @@
+<!doctype html>
+<html lang="bg" translate="no">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate">
+<meta name="theme-color" content="#5142c5"><meta name="description" content="Brandiva — one AI content studio for every kind of business.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>BRANDIVA — Студио за съдържание</title>
+<style>
+:root{--ink:#191a31;--muted:#73758a;--line:#e8e8f1;--bg:#f7f7fc;--purple:#5b4bd6;--pale:#f0eeff;--green:#e5f8ef;--shadow:0 12px 35px #25204a0a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:3}
+.logo{font-size:21px;font-weight:950;letter-spacing:1px}.logo span{color:var(--purple)}.nav{display:flex;align-items:center;gap:12px}.tag{font-size:11px;font-weight:800;letter-spacing:1px;color:#6254cf;background:var(--pale);padding:7px 10px;border-radius:20px}
+button{border:0;border-radius:11px;background:var(--purple);color:white;padding:11px 16px;font-weight:800;cursor:pointer}button:hover{filter:brightness(.96)}button.light{background:var(--pale);color:#4d3fc1}button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+main{max-width:1180px;margin:28px auto;padding:0 18px}
+.hero{background:linear-gradient(120deg,#1d1b43,#5142c5 66%,#8c7df0);color:#fff;border-radius:25px;padding:34px;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:20px;box-shadow:var(--shadow)}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;color:#d5d0ff;font-size:11px;font-weight:900}.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.03;margin:12px 0}.hero p{color:#e8e5ff;max-width:590px}.hero .orb{font-size:105px;text-align:center;text-shadow:0 15px 25px #15103d66}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:26px 0 12px;gap:15px}.section-head h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.cat{border:1px solid var(--line);background:#fff;border-radius:15px;padding:14px 10px;text-align:left;cursor:pointer;min-height:112px;box-shadow:var(--shadow);color:var(--ink)}
+.cat.active{border:2px solid var(--purple);background:#f5f3ff;padding:13px 9px}.cat .emoji{font-size:23px}.cat b{display:block;font-size:13px;margin:5px 0 2px}.cat small{font-size:11px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:.92fr 1.08fr;gap:17px;margin-top:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow);min-width:0}
+.panel h2{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px}
+input,select,textarea{width:100%;border:1px solid #dedfeb;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white;outline-color:#a9a0ff}
+textarea{min-height:100px;resize:vertical}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.output{min-height:250px;white-space:pre-wrap;background:#fbfaff;border:1px dashed #c9c3f1;border-radius:12px;padding:14px;outline-color:#a9a0ff}
+.output:empty:before{content:"Тук ще се появи създаденото съдържание…";color:#9999a8}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.tool b{font-size:13px;display:block;margin:4px 0}.tool span{font-size:12px;color:var(--muted)}
+.status{font-size:12px;color:#23835c;margin-top:8px;min-height:18px}
+.disclaimer{font-size:11px;color:var(--muted);margin-top:12px}
+.account{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.account h2{margin:0 0 4px;font-size:19px}.account-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.account-status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}.saved-list{display:grid;gap:8px;margin-top:10px}.saved-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px}.saved-item button{padding:7px 10px;font-size:12px}.account input{margin-bottom:3px}
+@media(max-width:680px){.account-grid{grid-template-columns:1fr}}
+footer{text-align:center;color:#8b8da0;font-size:12px;padding:30px}
+@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){header{padding:0 14px}.hero{grid-template-columns:1fr;padding:25px}.hero .orb{display:none}.workspace{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.categories{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo notranslate" translate="no">BRAND<span>IVA</span></div><div class="nav"><span class="tag">РАНЕН ДОСТЪП</span><button class="light" onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Моят профил</button></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Едно студио · Всеки бизнес</div><h1>Твоите идеи,<br>готови за света.</h1><p>Планирай, създавай и адаптирай съдържание за своя бизнес от едно удобно място. Избери сферата си, опиши какво ти е необходимо и създай първата си чернова.</p><button onclick="document.getElementById('brief').scrollIntoView({behavior:'smooth'})">Към студиото ↗</button></div><div class="orb">✳</div></section>
 
+<div class="section-head"><div><h2>Избери своя бизнес</h2><div class="muted">Една платформа със специализирани инструменти за различни сфери.</div></div><span class="tag" id="activeLabel">ВСИЧКИ БИЗНЕСИ</span></div>
+<section class="categories" id="categories">
+<button class="cat active" data-cat="all"><span class="emoji">✦</span><b>Всички бизнеси</b><small>Общо съдържание</small></button>
+<button class="cat" data-cat="realestate"><span class="emoji">🏡</span><b>Недвижими имоти</b><small>Обяви и имоти</small></button>
+<button class="cat" data-cat="ecommerce"><span class="emoji">🛍️</span><b>Онлайн магазини</b><small>Продукти и оферти</small></button>
+<button class="cat" data-cat="beauty"><span class="emoji">✨</span><b>Красота и начин на живот</b><small>Услуги и салони</small></button>
+<button class="cat" data-cat="freelance"><span class="emoji">💼</span><b>Свободни професии</b><small>Услуги и предложения</small></button>
+<button class="cat" data-cat="food"><span class="emoji">☕</span><b>Храни и гостоприемство</b><small>Менюта и преживявания</small></button>
+</section>
+
+<section class="account" id="account">
+<div class="account-grid">
+ <div><h2>Моят профил</h2><p class="sub">Създай акаунт или влез, за да запазваш работата си в облака.</p>
+  <label for="accountEmail">Имейл</label><input id="accountEmail" type="email" autocomplete="email" placeholder="name@example.com">
+  <label for="accountPassword">Парола</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="Поне 8 символа">
+  <div class="account-actions"><button onclick="signUp()">Регистрация</button><button class="light" onclick="signIn()">Вход</button><button class="ghost" onclick="signOut()">Изход</button></div>
+  <div class="account-status" id="accountStatus" aria-live="polite">За активиране на профилите е нужна еднократна настройка на Supabase.</div>
+ </div>
+ <div><h2>Запазени чернови</h2><p class="sub" id="profileLabel">Влез в профила си, за да виждаш запазените си текстове.</p>
+  <div class="account-actions"><button class="light" onclick="saveDraft()" id="saveDraftButton">Запази текущия текст</button></div>
+  <div class="saved-list" id="savedDrafts"><div class="muted">Все още няма заредени чернови.</div></div>
+ </div>
+</div>
+</section>
+
+<section class="workspace" id="brief">
+<div class="panel">
+<h2>Задание за съдържание</h2><p class="sub">Няколко подробности ще помогнат за по-подходяща първа чернова.</p>
+<label for="business">Бизнес, продукт или услуга</label><input id="business" placeholder="напр. бутикови апартаменти под наем">
+<label for="audience">Към кого искаш да достигнеш?</label><input id="audience" placeholder="напр. семейства, търсещи почивка в града">
+<label for="benefit">Основно предимство или важни подробности</label><textarea id="benefit" placeholder="Какво прави предложението ти полезно, различно или специално?"></textarea>
+<label for="contentType">Какво ти е необходимо?</label><select id="contentType"><option value="campaign">Мини маркетинг пакет</option><option value="social">Публикация за социални мрежи</option><option value="listing">Обява за продукт или имот</option><option value="ad">Кратка реклама</option><option value="reply">Отговор до клиент</option><option value="video">Сценарий за кратко видео</option><option value="translate">Превод и адаптация за пазар</option></select>
+<label for="tone">Стил на комуникация</label><select id="tone"><option>Приятелски и естествен</option><option>Професионален и уверен</option><option>Елегантен и премиум</option><option>Смел и енергичен</option><option>Топъл и личен</option></select>
+<label for="language">Език на съдържанието</label><select id="language"><option value="bg" selected>Български</option><option value="en">Английски</option></select>
+<label for="voice">Насоки за стила на бранда <span class="muted">(по желание)</span></label><textarea id="voice" placeholder="Опиши как звучи твоят бранд или постави кратък пример."></textarea>
+<div class="row"><button onclick="generate()">Създай съдържание ✨</button><button class="light" onclick="resetForm()">Изчисти</button></div>
+<p class="disclaimer">AI генераторът се свързва със защитена сървърна функция. За работа е необходим активен API ключ в настройките на Netlify. Облачните профили се активират след настройка на Supabase. Плащанията ще добавим след тестовете.</p>
+</div>
+<div class="panel">
+<h2>Твоето работно пространство</h2><p class="sub">Прегледай и редактирай всяка чернова преди публикуване.</p>
+<div id="result" class="output" contenteditable="true"></div>
+<div class="row"><button class="light" onclick="copyDraft()">Копирай текста</button><button class="ghost" onclick="downloadDraft()">Изтегли .txt</button><button class="ghost" onclick="saveDraft()">Запази в профила</button></div>
+<div id="status" class="status" aria-live="polite"></div>
+<div class="section-head" style="margin:22px 0 9px"><div><h2 style="font-size:16px">Предстоящи инструменти</h2><div class="muted">Функции, планирани за следващите версии.</div></div></div>
+<div class="tools">
+<div class="tool">🗓️<b>Календар за съдържание</b><span>Планирай кампании и публикации.</span></div>
+<div class="tool">🎨<b>Профил на бранда</b><span>Поддържай последователен стил.</span></div>
+<div class="tool">🌐<b>Адаптация за пазари</b><span>Подготвяй съдържание за други държави.</span></div>
+<div class="tool">📈<b>Резултати от кампании</b><span>Разбирай кое съдържание работи.</span></div>
+</div>
+</div>
+</section>
+</main><footer>BRANDIVA · Тестова версия · Проверявай информацията преди публикуване.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+let brandivaSupabase = null;
+let brandivaUser = null;
+function accountMessage(message){document.getElementById('accountStatus').textContent=message}
+function initAccounts(){
+ const url=window.BRANDIVA_SUPABASE_URL, key=window.BRANDIVA_SUPABASE_ANON_KEY;
+ if(!url||!key||!window.supabase?.createClient){accountMessage('Профилите са подготвени, но още не са свързани с база данни. Следвай инструкциите във файла README_BG.txt.');return}
+ brandivaSupabase=window.supabase.createClient(url,key);
+ brandivaSupabase.auth.getSession().then(({data})=>setAccount(data.session?.user||null));
+ brandivaSupabase.auth.onAuthStateChange((_event,session)=>setAccount(session?.user||null));
+}
+async function setAccount(user){
+ brandivaUser=user;
+ document.getElementById('profileLabel').textContent=user?`Влязъл профил: ${user.email}`:'Влез в профила си, за да виждаш запазените си текстове.';
+ if(user){accountMessage('Успешно влизане.');await loadDrafts()}else{accountMessage('Не си влязъл в профил.');document.getElementById('savedDrafts').innerHTML='<div class="muted">Влез, за да заредиш черновите си.</div>'}
+}
+async function signUp(){
+ if(!brandivaSupabase){accountMessage('Първо свържи Supabase чрез файла supabase-config.js.');return}
+ const email=document.getElementById('accountEmail').value.trim(),password=document.getElementById('accountPassword').value;
+ if(!email||password.length<8){accountMessage('Въведи валиден имейл и парола с поне 8 символа.');return}
+ const {data,error}=await brandivaSupabase.auth.signUp({email,password});
+ accountMessage(error?error.message:(data.session?'Регистрацията е успешна.':'Провери имейла си за линк за потвърждение.'));
+}
+async function signIn(){
+ if(!brandivaSupabase){accountMessage('Първо свържи Supabase чрез файла supabase-config.js.');return}
+ const email=document.getElementById('accountEmail').value.trim(),password=document.getElementById('accountPassword').value;
+ const {error}=await brandivaSupabase.auth.signInWithPassword({email,password});accountMessage(error?error.message:'Влизането е успешно.');
+}
+async function signOut(){if(!brandivaSupabase){accountMessage('Профилите още не са конфигурирани.');return}const {error}=await brandivaSupabase.auth.signOut();accountMessage(error?error.message:'Излезе от профила си.')}
+async function saveDraft(){
+ if(!brandivaSupabase||!brandivaUser){accountMessage('За облачно запазване първо настрой Supabase и влез в профила си.');return}
+ const content=document.getElementById('result').innerText.trim();if(!content){accountMessage('Първо генерирай съдържание.');return}
+ const title=(document.getElementById('business').value.trim()||'Моя чернова').slice(0,120);
+ const {error}=await brandivaSupabase.from('brandiva_drafts').insert({user_id:brandivaUser.id,title,content});
+ if(error){accountMessage('Неуспешно запазване: '+error.message);return}accountMessage('Черновата е запазена в профила ти.');await loadDrafts();
+}
+async function loadDrafts(){
+ if(!brandivaSupabase||!brandivaUser)return;
+ const box=document.getElementById('savedDrafts');const {data,error}=await brandivaSupabase.from('brandiva_drafts').select('id,title,content,created_at').order('created_at',{ascending:false}).limit(20);
+ if(error){box.textContent='Неуспешно зареждане на черновите.';return}
+ if(!data.length){box.innerHTML='<div class="muted">Все още няма запазени чернови.</div>';return}
+ box.innerHTML='';data.forEach(item=>{const row=document.createElement('div');row.className='saved-item';const name=document.createElement('span');name.textContent=item.title+' · '+new Date(item.created_at).toLocaleDateString('bg-BG');const actions=document.createElement('div');const open=document.createElement('button');open.className='light';open.textContent='Отвори';open.onclick=()=>{document.getElementById('result').textContent=item.content;document.getElementById('brief').scrollIntoView({behavior:'smooth'})};const del=document.createElement('button');del.className='ghost';del.textContent='Изтрий';del.onclick=()=>deleteDraft(item.id);actions.append(open,del);row.append(name,actions);box.append(row)})
+}
+async function deleteDraft(id){const {error}=await brandivaSupabase.from('brandiva_drafts').delete().eq('id',id);if(error){accountMessage('Неуспешно изтриване.');return}await loadDrafts()}
+initAccounts();
+const labels={all:'ВСИЧКИ БИЗНЕСИ',realestate:'НЕДВИЖИМИ ИМОТИ',ecommerce:'ОНЛАЙН МАГАЗИНИ',beauty:'КРАСОТА И НАЧИН НА ЖИВОТ',freelance:'СВОБОДНИ ПРОФЕСИИ',food:'ХРАНИ И ГОСТОПРИЕМСТВО'};
+const labelsEn={all:'ALL BUSINESSES',realestate:'REAL ESTATE',ecommerce:'ONLINE SHOPS',beauty:'BEAUTY & LIFESTYLE',freelance:'FREELANCERS',food:'FOOD & HOSPITALITY'};
+const toneEn={'Приятелски и естествен':'Friendly and natural','Професионален и уверен':'Professional and confident','Елегантен и премиум':'Elegant and premium','Смел и енергичен':'Bold and energetic','Топъл и личен':'Warm and personal'};
+let category='all';
+document.querySelectorAll('.cat').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));btn.classList.add('active');category=btn.dataset.cat;document.getElementById('activeLabel').textContent=labels[category];}));
+async function generate(){
+ const b=document.getElementById('business').value.trim(),a=document.getElementById('audience').value.trim(),v=document.getElementById('benefit').value.trim();
+ const kind=document.getElementById('contentType').value,lang=document.getElementById('language').value,tone=document.getElementById('tone').value,voice=document.getElementById('voice').value.trim();
+ const status=document.getElementById('status'),result=document.getElementById('result');
+ if(!b||!v){status.textContent=lang==='bg'?'Попълни бизнеса и основните предимства.':'Please enter the business and its key benefits.';return}
+ const button=document.querySelector('button[onclick="generate()"]');
+ button.disabled=true;button.textContent=lang==='bg'?'Създавам с AI…':'Generating with AI…';
+ status.textContent=lang==='bg'?'Изпращам заявката сигурно…':'Sending your request securely…';
+ try{
+  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business:b,audience:a,benefit:v,contentType:kind,tone,language:lang,brandVoice:voice,category})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error|| (lang==='bg'?'Възникна грешка при генерирането.':'Generation failed.'));
+  result.textContent=data.text||'';
+  status.textContent=lang==='bg'?'Готово! Това съдържание е създадено от AI. Провери фактите преди публикуване.':'Done! This content was generated by AI. Verify facts before publishing.';
+ }catch(err){
+  status.textContent=err.message==='AI_NOT_CONFIGURED'?(lang==='bg'?'AI още не е активиран. Добави OPENAI_API_KEY в Netlify → Site configuration → Environment variables и публикувай отново.':'AI is not configured yet. Add OPENAI_API_KEY in Netlify → Site configuration → Environment variables, then redeploy.'):(err.message|| (lang==='bg'?'Неуспешна връзка със сървъра. Опитай отново.':'Could not reach the server. Please try again.'));
+ }finally{button.disabled=false;button.textContent=lang==='bg'?'Създай съдържание ✨':'Generate content ✨'}
+}
+function resetForm(){['business','audience','benefit','voice','result'].forEach(id=>document.getElementById(id).value!==undefined?document.getElementById(id).value='':document.getElementById(id).textContent='');document.getElementById('status').textContent=''}
+async function copyDraft(){const t=document.getElementById('result').innerText;if(!t)return;try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Текстът е копиран.'}catch(e){document.getElementById('status').textContent='Маркирай и копирай текста ръчно.'}}
+function downloadDraft(){const t=document.getElementById('result').innerText;if(!t)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='brandiva-draft.txt';a.click();URL.revokeObjectURL(a.href)}
+
+</script>
+</body></html>
