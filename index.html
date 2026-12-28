@@ -239,19 +239,32 @@ async function setAccount(user){
  }
 }
 
+async function signUp() {
+  if (!brandivaSupabase) {
+    accountMessage("Първо свържи Supabase чрез файла supabase-config.js.");
+    return;
+  }
 
-async function signUp(){
- if(!client){message("Supabase не е свързан.");return}
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email||password.length<8){message("Въведи имейл и парола с поне 8 символа.");return}
- const {data,error}=await client.auth.signUp({
-  email,password,
-  options:{emailRedirectTo:"https://kristinakirilova389-gif.github.io/Brandivabykk/"}
- });
- if(error){message(error.message);return}
- message(data.session?"Регистрацията е успешна.":"Провери имейла си за потвърждение.");
-}
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPassword").value;
+
+  if (!email || password.length < 8) {
+    accountMessage("Въведи валиден имейл и парола с поне 8 символа.");
+    return;
+  }
+
+  const { data, error } = await brandivaSupabase.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: "https://kristinakirilova389-gif.github.io/Brandivabykk/"
+    }
+  });
+
+  accountMessage(error
+    ? error.message
+    : "Провери имейла си за потвърждение.");
+} 
  
 async function signIn(){
  if(!client){message("Supabase не е свързан.");return}
