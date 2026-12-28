@@ -428,15 +428,19 @@ $("listingForm").addEventListener("submit", async function(e) {
     return;
   }
 
-  results.innerHTML = data.map(item => ``).join("");
-    <article style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:12px">
-      <h3>${escapeHtml(item.title)}</h3>
-      <p>${escapeHtml(item.category)}</p>
-      <p>${escapeHtml(item.description)}</p>
-      <strong>${item.price === null ? "Цена по договаряне" : Number(item.price).toFixed(2) + " €"}</strong>
-      ${item.image_url ? `<p><img src="${escapeHtml(item.image_url)}" alt="" style="max-width:100%;height:auto"></p>` : ""}
-    </article>
-  `).join("");
+  results.innerHTML = data.map(item => `
+  <article
+    onclick="openListing(${Number(item.id)})"
+    style="border:1px solid #ddd;padding:20px;margin:12px 0;border-radius:16px;cursor:pointer"
+  >
+    ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" style="width:100%;max-height:250px;object-fit:cover;border-radius:12px">` : ""}
+    <h3>${escapeHtml(item.title)}</h3>
+    <p>${escapeHtml(item.category)}</p>
+    <p>${escapeHtml(item.description)}</p>
+    <strong>${item.price === null ? "Цена по договаряне" : Number(item.price).toFixed(2) + " €"}</strong>
+    <p>Виж подробности →</p>
+  </article>
+`).join("");
 }
 
 function escapeHtml(value) {
@@ -444,6 +448,72 @@ function escapeHtml(value) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;",
     '"': "&quot;", "'": "&#39;"
   })[char]);
+} 
+ async function openListing(id) {
+  const { data, error } = await client
+    .from("brandiva_listings")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error || !data) {
+    alert("Обявата не може да бъде заредена.");
+    return;
+  }
+
+  const overlay = document.createElement("div");
+  overlay.style.cssText = `
+    position:fixed;inset:0;background:#0009;
+    z-index:99999;overflow:auto;padding:20px;
+  `;
+
+  const box = document.createElement("div");
+  box.style.cssText = `
+    max-width:650px;margin:30px auto;background:white;
+    padding:25px;border-radius:20px;color:#201b38;
+  `;
+
+  const title = document.createElement("h2");
+  title.textContent = data.title;
+
+  const category = document.createElement("p");
+  category.textContent = "Категория: " + data.category;
+
+  const description = document.createElement("p");
+  description.textContent = data.description;
+
+  const price = document.createElement("h2");
+  price.textContent = data.price == null
+    ? "Цена по договаряне"
+    : Number(data.price).toFixed(2) + " €";
+
+  box.append(title, category);
+
+  if (data.image_url) {
+    try {
+      const url = new URL(data.image_url);
+      if (url.protocol === "https:") {
+        const img = document.createElement("img");
+        img.src = url.href;
+        img.style.cssText = "width:100%;border-radius:12px";
+        box.append(img);
+      }
+    } catch (e) {}
+  }
+
+  box.append(description, price);
+
+  const close = document.createElement("button");
+  close.textContent = "Затвори";
+  close.onclick = () => overlay.remove();
+
+  box.append(close);
+  overlay.append(box);
+  overlay.onclick = e => {
+    if (e.target === overlay) overlay.remove();
+  };
+
+  document.body.append(overlay);
 }
 init(); loadListings();
 </script>
