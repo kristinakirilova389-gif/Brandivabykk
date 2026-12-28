@@ -480,6 +480,7 @@ async function loadMyListings() {
   </article>
 `).join("");
 }
+  
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;",
