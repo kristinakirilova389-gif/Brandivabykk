@@ -239,6 +239,7 @@ async function setAccount(user){
  }
 }
 
+
 async function signUp(){
  if(!client){message("Supabase не е свързан.");return}
  const email=$("email").value.trim();
@@ -251,7 +252,7 @@ async function signUp(){
  if(error){message(error.message);return}
  message(data.session?"Регистрацията е успешна.":"Провери имейла си за потвърждение.");
 }
-
+ 
 async function signIn(){
  if(!client){message("Supabase не е свързан.");return}
  const email=$("email").value.trim();
