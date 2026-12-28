@@ -428,7 +428,7 @@ $("listingForm").addEventListener("submit", async function(e) {
     return;
   }
 
-  results.innerHTML = data.map(item => `
+  results.innerHTML = data.map(item => ``).join("");
     <article style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:12px">
       <h3>${escapeHtml(item.title)}</h3>
       <p>${escapeHtml(item.category)}</p>
